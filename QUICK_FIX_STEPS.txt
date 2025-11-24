@@ -1,0 +1,35 @@
+═══════════════════════════════════════════════════════════════
+  QUICK FIX: MongoDB IP Whitelist Issue
+═══════════════════════════════════════════════════════════════
+
+YOUR CURRENT IP: 157.48.162.168
+
+STEP 1: Go to MongoDB Atlas
+  → https://cloud.mongodb.com
+  → Log in
+
+STEP 2: Open Network Access
+  → Click "Network Access" in left sidebar
+  → Or: https://cloud.mongodb.com/v2#/security/network/list
+
+STEP 3: Add IP Address
+  → Click green "Add IP Address" button
+  → Click "Allow Access from Anywhere" (easiest)
+  → OR click "Add Current IP Address"
+  → Click "Confirm"
+
+STEP 4: Wait 1-2 minutes
+
+STEP 5: Check your terminal
+  → Should see: ✅ Connected to MongoDB
+  → Should see: 🚀 Server running on port 5000
+
+═══════════════════════════════════════════════════════════════
+
+If still not working after 2 minutes:
+  1. Verify IP is in the whitelist (status: Active)
+  2. Check if cluster is paused (resume if needed)
+  3. Verify MONGODB_URI in backend/.env is correct
+
+═══════════════════════════════════════════════════════════════
+

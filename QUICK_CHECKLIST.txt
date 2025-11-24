@@ -1,0 +1,39 @@
+═══════════════════════════════════════════════════════════════
+  MONGODB CONNECTION - QUICK CHECKLIST
+═══════════════════════════════════════════════════════════════
+
+YOUR IP: 157.48.162.168
+
+□ Go to: https://cloud.mongodb.com/v2#/security/network/list
+□ Check if "0.0.0.0/0" OR "157.48.162.168" is in the list
+□ Status MUST be "Active" (green checkmark)
+□ If not there or not Active:
+  → Click "Add IP Address"
+  → Click "Allow Access from Anywhere"
+  → Wait 3-5 minutes
+
+□ Go to: https://cloud.mongodb.com/v2#/clusters
+□ Check cluster status
+□ If "Paused" → Click "Resume" → Wait 2-3 minutes
+□ Must be "Running"
+
+□ Go to: https://cloud.mongodb.com/v2#/security/database/users
+□ Verify database user exists
+□ Username matches connection string
+□ If unsure, create new user with simple password
+
+□ Get fresh connection string:
+  → Database → Connect → Connect your application
+  → Copy string, replace <password>, add /splitmate-ai
+
+□ Check backend/.env file:
+  → MONGODB_URI=... (no quotes, no spaces)
+  → Update with fresh connection string
+
+□ Wait 3-5 minutes after any changes
+
+□ Test: cd backend && npm run dev
+  → Should see: ✅ Connected to MongoDB
+
+═══════════════════════════════════════════════════════════════
+
